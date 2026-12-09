@@ -1,5 +1,28 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1.0"> <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#4F46E5"> <script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+window.addEventListener('load', () => {
+  const btn = document.createElement('button');
+  btn.id = 'installBtn';
+  btn.innerText = '📲 Install App - Free';
+  btn.style.cssText = 'background:#4F46E5;color:white;border:none;padding:10px 20px;border-radius:25px;font-weight:bold;position:fixed;bottom:20px;right:20px;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.3)';
+  btn.onclick = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    } else {
+      alert('Chrome Menu > Install App / Add to Home Screen e click koro');
+    }
+  };
+  document.body.prepend(btn);
+});
+</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ClipRank — AI Video Clipping Platform | Turn Long Videos Into Short-Form Clips</title>
 <meta name="description" content="ClipRank is an AI video clipping platform that turns long-form videos into short-form clips for YouTube Shorts, Instagram Reels and TikTok. Hook analysis, virality scoring, captions, templates and publishing-ready exports.">
 <style>
